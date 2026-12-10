@@ -1,0 +1,15 @@
+name: test
+on: [push, pull_request]
+jobs:
+  sim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install iverilog + verilator
+        run: sudo apt-get update && sudo apt-get install -y iverilog verilator
+      - name: Lint
+        run: make lint
+      - name: Run all test programs (RTL vs Python golden model)
+        run: make test
+      - name: Mutation check (tests must catch injected bugs)
+        run: make mutate
